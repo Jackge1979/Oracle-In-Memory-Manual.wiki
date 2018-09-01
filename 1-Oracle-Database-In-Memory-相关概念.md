@@ -10,10 +10,8 @@ Oracle Database In-Memory（In-Memory数据库）最先是在Oracle Database 12c
 
 例如，如果为了使OLTP应用程序能够提供良好的性能，给一张表（1个主键和2个外键索引）创建1到3个索引，则可能还需要创建其他索引使其能够为分析查询提供良好的性能。
 
-
-图 1-1 多个索引
-
 ![](http://mmbiz.qpic.cn/mmbiz_png/6F1WRDupvKsrQ9VDGTAjcLEBadoJhADW8fUWyQ1ib2045j5VTTgchhaaiazEqpiaQcsl3iaFV3RW1gpSRGRjbRfPzQ/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+图 1-1 多个索引
 
 满足上述要求会产生可管理性和性能问题。 其他访问结构会导致性能开销，因为您必须创建，管理和调整它们。 例如，将单行数据插入到表中，则需要更新此表上的所有索引，这会增加响应的时间。
 
@@ -44,6 +42,7 @@ IM列存储以特殊的压缩列格式保存表、分区和单独列的副本，
 
 IM列存储并不替换基于行的存储或数据库缓冲区高速缓存，而是做为补充。 数据库允许数据以基于行和列的格式存储在内存中，从而提供两者的最佳性能。 IM列存储提供独立于磁盘格式的表数据的附加事务一致性副本。 在IM列存储中填充的对象也不需要加载到缓冲区高速缓存中。
 
+![](http://mmbiz.qpic.cn/mmbiz_png/6F1WRDupvKsDlqDn0CEulljTzptRkWJDnfxaGQ0ckYraq1Ctf8UeSx5C75OiaRiaWgGtwiatzkcNtaOG9CBCUcc6g/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
 图1-2双格式数据库
 
 使用DDL语句中的 INMEMORY 子句在以下任意级别启用IM列存储：
