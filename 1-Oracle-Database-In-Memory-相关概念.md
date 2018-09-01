@@ -115,9 +115,10 @@ IM列存储以纯in-memory列格式存储数据。 数据不会保留在数据�
 
 例如，假设用户执行以下即席查询：
 
-SELECT cust_id, time_id, channel_id
-FROM   sales
-WHERE  prod_id BETWEEN 14 and 29
+`SELECT cust_id, time_id, channel_id`
+`FROM   sales`
+`WHERE  prod_id BETWEEN 14 and 29`
+
 当使用缓冲区高速缓存时，数据库通常会扫描索引以查找产品ID，使用rowids从磁盘中取出行到缓冲区高速缓存中，然后丢弃不需要的列值。 在缓冲区高速缓存中以行格式扫描数据需要许多CPU指令，并且可能导致次优的CPU效率。
 
 使用IM列存储时，数据库只能扫描请求的 sales 列，避免使用磁盘。 以列格式管道扫描数据只需要向CPU提供必要的列，从而提高效率。 每个CPU内核使用SIMD向量指令扫描本地内存中列。
