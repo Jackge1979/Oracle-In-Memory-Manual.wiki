@@ -1,1 +1,1 @@
-Welcome to the Oracle-In-Memory-Manual wiki!
+欢迎来到 Oracle In-Memory 手册页面。
