@@ -11,6 +11,7 @@ Oracle Database In-Memory（In-Memory数据库）最先是在Oracle Database 12c
 例如，如果为了使OLTP应用程序能够提供良好的性能，给一张表（1个主键和2个外键索引）创建1到3个索引，则可能还需要创建其他索引使其能够为分析查询提供良好的性能。
 
 ![](http://mmbiz.qpic.cn/mmbiz_png/6F1WRDupvKsrQ9VDGTAjcLEBadoJhADW8fUWyQ1ib2045j5VTTgchhaaiazEqpiaQcsl3iaFV3RW1gpSRGRjbRfPzQ/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
 图 1-1 多个索引
 
 满足上述要求会产生可管理性和性能问题。 其他访问结构会导致性能开销，因为您必须创建，管理和调整它们。 例如，将单行数据插入到表中，则需要更新此表上的所有索引，这会增加响应的时间。
@@ -18,6 +19,7 @@ Oracle Database In-Memory（In-Memory数据库）最先是在Oracle Database 12c
 对于实时分析的需求，意味着在混合工作负载数据库中执行更多的分析查询。 传统的方法是不可持续的。
 
 ## 单一格式用途
+
 传统方面，关系数据库以行或列格式存储数据。 内存和磁盘也以相同的格式存储数据。
 
 Oracle数据库在数据块中连续存储行。 例如，在具有三行的表中，Oracle数据块先存储第一行，然后存储第二行，然后存储第三行。 每行包含该行的所有列值。 以行格式存储的数据，针对事务处理进行了优化。 例如，更新少量行中的所有列可以仅修改少量的块。
@@ -29,11 +31,13 @@ Oracle数据库在数据块中连续存储行。 例如，在具有三行的表�
 数据库供应商通常强制客户在列式和基于行的格式之间进行选择。 例如，如果数据格式为纵向的，则数据库将数据以列形式存储在内存和磁盘上。 获得一种格式的优点意味着就要丢失备用格式的优点。 应用程序可以实现快速分析或快速事务，但不是两者同时具备。 混合使用数据库的性能问题不能通过以单一格式存储数据来解决。
 
 ## Oracle数据库 In-Memory 解决方案
+
 Oracle Database In-Memory（Database In-Memory）功能集包括内存中列存储（IM列存储），高级查询优化和可用性解决方案。
 
 Database In-Memory 优化使分析查询能够在数据仓库和混合使用数据库上运行更快的数量级。
 
 ### Database In-Memory 是什么?
+
 Database In-Memory 功能集包括IM列存储、高级查询优化和可用性解决方案。 这些功能结合了在不牺牲OLTP性能或可用性的情况下加快分析查询的数量级。
 
 * **IM 列存储**
@@ -43,6 +47,7 @@ IM列存储以特殊的压缩列格式保存表、分区和单独列的副本，
 IM列存储并不替换基于行的存储或数据库缓冲区高速缓存，而是做为补充。 数据库允许数据以基于行和列的格式存储在内存中，从而提供两者的最佳性能。 IM列存储提供独立于磁盘格式的表数据的附加事务一致性副本。 在IM列存储中填充的对象也不需要加载到缓冲区高速缓存中。
 
 ![](http://mmbiz.qpic.cn/mmbiz_png/6F1WRDupvKsDlqDn0CEulljTzptRkWJDnfxaGQ0ckYraq1Ctf8UeSx5C75OiaRiaWgGtwiatzkcNtaOG9CBCUcc6g/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1)
+
 图1-2双格式数据库
 
 使用DDL语句中的 INMEMORY 子句在以下任意级别启用IM列存储：
@@ -75,9 +80,11 @@ Oracle Real Application Clusters（Oracle RAC）环境中的每个节点都有�
 从Oracle Database 12c第2版（12.2）开始，Active Data Guard环境中的备库支持IM列存储。
 
 * **提高分析查询的性能**
+
 因为IM列存储以压缩列格式填充数据库对象，所以Oracle数据库可以执行更快的扫描、查询、联接和聚合。
 
 * **提高数据扫描的性能**
+
 列格式为扫描大量数据提供了快速吞吐量。 您可以实时分析数据，使您可以探索不同的可能性和执行迭代。
 
 IM列存储可以大幅提高以下类型查询的性能：
@@ -116,11 +123,13 @@ WHERE  prod_id BETWEEN 14 and 29
 使用IM列存储时，数据库只能扫描请求的 sales 列，避免使用磁盘。 以列格式管道扫描数据只需要向CPU提供必要的列，从而提高效率。 每个CPU内核使用SIMD向量指令扫描本地内存中列。
 
 * **改善联接的性能**
+
 Bloom filter是一种低内存数据结构，用于测试集合中的成员资格。 IM列存储利用Bloom过滤器来提高连接的性能。
 
 Bloom过滤器通过将小维度表上的谓词转换为大型实体表上的过滤器来加速连接。 当使用一个大实体表执行多个维度的联接时，此优化很有用。 实体表上的维度键有很多重复值。 扫描性能和重复值优化加快连接数量级。
 
 * **提高聚合性能**
+
 分析的一个重要方面是通过聚合数据来确定模式和趋势。 当数据存储在IM列存储中时，聚合和复杂SQL查询运行速度更快。
 
 在Oracle数据库中，聚合通常涉及 GROUP BY 子句。 传统上，数据库使用 SORT 和 HASH 运算符。 从Oracle Database 12c Release 1（12.1）开始，数据库提供了 VECTOR GROUP BY 转换以启用高效的内存中基于数组的聚合。
